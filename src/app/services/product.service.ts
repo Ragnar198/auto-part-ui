@@ -1,0 +1,912 @@
+import { Injectable } from '@angular/core';
+import { Observable, of } from 'rxjs';
+
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  imageUrl: string;
+  vendor: string;
+  stock: number;
+  type: 'B2B' | 'B2C';
+  minQuantity: number;
+  brand?: string;
+  metal?: string;
+  purity?: string;
+  weight?: string;
+  gemstone?: string;
+  size?: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ProductService {
+  private products: Product[] = [
+    // Necklaces
+    {
+      id: '1',
+      name: 'Sterling Silver Diamond Necklace',
+      description: 'Elegant 925 sterling silver necklace with genuine diamond pendant',
+      price: 299.99,
+      category: 'Necklaces',
+      imageUrl: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Elegant Silver Co.',
+      stock: 25,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'SilverCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '8.5g',
+      gemstone: 'Diamond'
+    },
+    {
+      id: '2',
+      name: 'Vintage Silver Locket',
+      description: 'Antique-style sterling silver heart locket with photo compartment',
+      price: 179.99,
+      category: 'Necklaces',
+      imageUrl: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Vintage Treasures',
+      stock: 15,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'VintageCharm',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '10.3g'
+    },
+    {
+      id: '3',
+      name: 'Silver Infinity Necklace',
+      description: 'Delicate infinity symbol pendant on silver chain',
+      price: 109.99,
+      category: 'Necklaces',
+      imageUrl: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Infinity Designs',
+      stock: 40,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'InfiniteStyle',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '6.2g'
+    },
+    {
+      id: '4',
+      name: 'Pearl Drop Silver Necklace',
+      description: 'Elegant freshwater pearl pendant on sterling silver chain',
+      price: 249.99,
+      category: 'Necklaces',
+      imageUrl: 'https://images.unsplash.com/photo-1608571610902-f8a1e2ef12f8?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Pearl Paradise',
+      stock: 20,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'PearlCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '12.4g',
+      gemstone: 'Freshwater Pearl'
+    },
+    {
+      id: '5',
+      name: 'Silver Chain Choker',
+      description: 'Modern minimalist silver chain choker necklace',
+      price: 89.99,
+      category: 'Necklaces',
+      imageUrl: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Modern Silver',
+      stock: 35,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'ModernEdge',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '5.8g',
+      size: '16 inches'
+    },
+    // Earrings
+    {
+      id: '6',
+      name: 'Silver Rose Gold Plated Earrings',
+      description: 'Beautiful drop earrings with rose gold plating and cubic zirconia',
+      price: 89.99,
+      category: 'Earrings',
+      imageUrl: 'https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Rose Gold Designs',
+      stock: 45,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'RoseGlow',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '4.2g',
+      gemstone: 'Cubic Zirconia'
+    },
+    {
+      id: '7',
+      name: 'Silver Pearl Earrings',
+      description: 'Classic freshwater pearl drop earrings with silver settings',
+      price: 149.99,
+      category: 'Earrings',
+      imageUrl: 'https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Pearl Paradise',
+      stock: 30,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'PearlCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '3.8g',
+      gemstone: 'Freshwater Pearl'
+    },
+    {
+      id: '8',
+      name: 'Silver Hoop Earrings',
+      description: 'Classic sterling silver hoop earrings in medium size',
+      price: 69.99,
+      category: 'Earrings',
+      imageUrl: 'https://images.unsplash.com/photo-1635767119909-145ba2077538?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Classic Hoops',
+      stock: 50,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'HoopStyle',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '3.2g',
+      size: '30mm diameter'
+    },
+    {
+      id: '9',
+      name: 'Silver Stud Earrings Set',
+      description: 'Set of 3 pairs of silver stud earrings with different designs',
+      price: 59.99,
+      category: 'Earrings',
+      imageUrl: 'https://images.unsplash.com/photo-1629048230793-b7cfaa6df3f9?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Stud Collection',
+      stock: 60,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'StudCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '2.1g per pair'
+    },
+    {
+      id: '10',
+      name: 'Silver Dangle Earrings',
+      description: 'Elegant silver dangle earrings with intricate filigree work',
+      price: 119.99,
+      category: 'Earrings',
+      imageUrl: 'https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Filigree Masters',
+      stock: 25,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'FiligreeCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '6.8g'
+    },
+    // Bracelets
+    {
+      id: '11',
+      name: 'Handcrafted Silver Bracelet',
+      description: 'Artisan-made sterling silver chain bracelet with intricate patterns',
+      price: 159.99,
+      category: 'Bracelets',
+      imageUrl: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Artisan Jewelry Studio',
+      stock: 30,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'HandCrafted',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '12.8g',
+      size: 'Adjustable'
+    },
+    {
+      id: '12',
+      name: 'Silver Charm Bracelet',
+      description: 'Classic charm bracelet with 5 removable silver charms',
+      price: 199.99,
+      category: 'Bracelets',
+      imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Charm Collection',
+      stock: 25,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'CharmMaker',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '15.6g',
+      size: '7.5 inches'
+    },
+    {
+      id: '13',
+      name: 'Silver Tennis Bracelet',
+      description: 'Elegant tennis bracelet with cubic zirconia stones',
+      price: 189.99,
+      category: 'Bracelets',
+      imageUrl: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Tennis Court Jewelry',
+      stock: 22,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'CourtStyle',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '14.3g',
+      gemstone: 'Cubic Zirconia'
+    },
+    {
+      id: '14',
+      name: 'Silver Cuff Bracelet',
+      description: 'Wide silver cuff bracelet with hammered finish',
+      price: 169.99,
+      category: 'Bracelets',
+      imageUrl: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Artisan Metals',
+      stock: 20,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'MetalCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '22.5g',
+      size: 'Adjustable'
+    },
+    {
+      id: '15',
+      name: 'Silver Bangle Set',
+      description: 'Set of 3 stackable silver bangles with different textures',
+      price: 139.99,
+      category: 'Bracelets',
+      imageUrl: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Bangle Boutique',
+      stock: 30,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'BangleStyle',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '18.2g total'
+    },
+    // Rings
+    {
+      id: '16',
+      name: 'Silver Wedding Ring Set',
+      description: 'Matching his and hers sterling silver wedding bands with engraving',
+      price: 249.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1544216717-3bbf52512659?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Forever Silver',
+      stock: 20,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'EternalBond',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '6.5g each',
+      size: 'Various sizes available'
+    },
+    {
+      id: '17',
+      name: 'Silver Statement Ring',
+      description: 'Bold oversized silver ring with geometric patterns',
+      price: 139.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Modern Silver',
+      stock: 18,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'ModernEdge',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '11.2g',
+      size: 'US Size 6-9'
+    },
+    {
+      id: '18',
+      name: 'Silver Celtic Knot Ring',
+      description: 'Traditional Celtic knot design in sterling silver',
+      price: 89.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Celtic Traditions',
+      stock: 35,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'CelticCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '7.9g',
+      size: 'US Size 5-10'
+    },
+    {
+      id: '19',
+      name: 'Silver Stackable Rings Set',
+      description: 'Set of 3 stackable silver rings with different textures',
+      price: 99.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1615655406736-b37c4fabf923?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Stack & Style',
+      stock: 25,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'StackCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '9.4g total',
+      size: 'US Size 6-8'
+    },
+    {
+      id: '20',
+      name: 'Silver Engagement Ring',
+      description: 'Elegant engagement ring with cubic zirconia center stone',
+      price: 299.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1603561596112-db1dbe2a4d8b?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Engagement Elegance',
+      stock: 15,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'ElegantPromise',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '8.7g',
+      gemstone: 'Cubic Zirconia'
+    },
+    // Pendants
+    {
+      id: '21',
+      name: 'Silver Turquoise Pendant',
+      description: 'Southwestern-style pendant with genuine turquoise stone',
+      price: 119.99,
+      category: 'Pendants',
+      imageUrl: 'https://images.unsplash.com/photo-1609251135231-8e9b53b92983?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Southwest Silver',
+      stock: 35,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'Turquoise Dreams',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '7.1g',
+      gemstone: 'Turquoise'
+    },
+    {
+      id: '22',
+      name: 'Silver Cross Pendant',
+      description: 'Religious sterling silver cross pendant with detailed craftsmanship',
+      price: 79.99,
+      category: 'Pendants',
+      imageUrl: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Sacred Silver',
+      stock: 40,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'FaithCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '5.8g'
+    },
+    {
+      id: '23',
+      name: 'Silver Moonstone Pendant',
+      description: 'Mystical moonstone pendant with silver chain',
+      price: 129.99,
+      category: 'Pendants',
+      imageUrl: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Moonbeam Jewelry',
+      stock: 28,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'MoonGlow',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '8.7g',
+      gemstone: 'Moonstone'
+    },
+    {
+      id: '24',
+      name: 'Silver Anchor Pendant',
+      description: 'Nautical anchor pendant with rope chain design',
+      price: 94.99,
+      category: 'Pendants',
+      imageUrl: 'https://images.unsplash.com/photo-1608571610902-f8a1e2ef12f8?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Nautical Treasures',
+      stock: 38,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'SeaCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '9.8g'
+    },
+    {
+      id: '25',
+      name: 'Silver Tree of Life Pendant',
+      description: 'Symbolic tree of life pendant in sterling silver',
+      price: 109.99,
+      category: 'Pendants',
+      imageUrl: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Symbol Crafters',
+      stock: 32,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'SymbolSilver',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '6.9g'
+    },
+    // Brooches
+    {
+      id: '26',
+      name: 'Silver Butterfly Brooch',
+      description: 'Vintage-inspired butterfly brooch with crystal accents',
+      price: 69.99,
+      category: 'Brooches',
+      imageUrl: 'https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Butterfly Garden',
+      stock: 32,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'FlutterStyle',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '5.1g',
+      gemstone: 'Crystal'
+    },
+    {
+      id: '27',
+      name: 'Silver Flower Brooch',
+      description: 'Delicate silver flower brooch with pearl center',
+      price: 89.99,
+      category: 'Brooches',
+      imageUrl: 'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Garden Jewelry',
+      stock: 25,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'FloralCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '6.3g',
+      gemstone: 'Pearl'
+    },
+    {
+      id: '28',
+      name: 'Silver Art Deco Brooch',
+      description: 'Vintage Art Deco style brooch with geometric design',
+      price: 159.99,
+      category: 'Brooches',
+      imageUrl: 'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Vintage Elegance',
+      stock: 18,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'ArtDecoCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '8.4g'
+    },
+    // Chains
+    {
+      id: '29',
+      name: 'Silver Watch Chain',
+      description: 'Classic pocket watch chain in sterling silver',
+      price: 159.99,
+      category: 'Chains',
+      imageUrl: 'https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Time Keepers',
+      stock: 15,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'TimeCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '18.2g',
+      size: '14 inches'
+    },
+    {
+      id: '30',
+      name: 'Silver Rope Chain',
+      description: 'Thick silver rope chain necklace for pendants',
+      price: 129.99,
+      category: 'Chains',
+      imageUrl: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Chain Masters',
+      stock: 40,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'RopeCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '24.6g',
+      size: '18 inches'
+    },
+    // Wholesale/B2B Products
+    {
+      id: '31',
+      name: 'Silver Jewelry Bulk Collection',
+      description: 'Wholesale collection of 50 assorted silver jewelry pieces for retailers',
+      price: 1299.99,
+      category: 'Wholesale',
+      imageUrl: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Wholesale Silver Depot',
+      stock: 10,
+      type: 'B2B',
+      minQuantity: 50,
+      brand: 'BulkSilver',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: 'Various'
+    },
+    {
+      id: '32',
+      name: 'Retail Display Set',
+      description: 'Complete jewelry display set with 30 pieces for retail stores',
+      price: 899.99,
+      category: 'Wholesale',
+      imageUrl: 'https://images.unsplash.com/photo-1603561596112-db1dbe2a4d8b?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Display Solutions',
+      stock: 8,
+      type: 'B2B',
+      minQuantity: 30,
+      brand: 'RetailCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: 'Various'
+    },
+    // More Individual Pieces
+    {
+      id: '33',
+      name: 'Silver Amethyst Ring',
+      description: 'Beautiful ring with genuine amethyst stone in silver setting',
+      price: 179.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Gemstone Gallery',
+      stock: 22,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'GemCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '9.1g',
+      gemstone: 'Amethyst'
+    },
+    {
+      id: '34',
+      name: 'Silver Heart Locket',
+      description: 'Romantic heart-shaped locket with space for two photos',
+      price: 149.99,
+      category: 'Necklaces',
+      imageUrl: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Romantic Silver',
+      stock: 28,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'HeartCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '11.5g'
+    },
+    {
+      id: '35',
+      name: 'Silver Spiral Earrings',
+      description: 'Modern spiral design drop earrings in polished silver',
+      price: 79.99,
+      category: 'Earrings',
+      imageUrl: 'https://images.unsplash.com/photo-1629048230793-b7cfaa6df3f9?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Modern Spirals',
+      stock: 35,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'SpiralCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '4.7g'
+    },
+    {
+      id: '36',
+      name: 'Silver Feather Pendant',
+      description: 'Detailed feather pendant symbolizing freedom and spirit',
+      price: 99.99,
+      category: 'Pendants',
+      imageUrl: 'https://images.unsplash.com/photo-1608571610902-f8a1e2ef12f8?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Nature Symbols',
+      stock: 30,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'FeatherCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '7.3g'
+    },
+    {
+      id: '37',
+      name: 'Silver Mesh Bracelet',
+      description: 'Flexible silver mesh bracelet with magnetic clasp',
+      price: 189.99,
+      category: 'Bracelets',
+      imageUrl: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Mesh Masters',
+      stock: 20,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'MeshCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '16.8g',
+      size: 'Adjustable'
+    },
+    {
+      id: '38',
+      name: 'Silver Claddagh Ring',
+      description: 'Traditional Irish Claddagh ring in sterling silver',
+      price: 119.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Irish Heritage',
+      stock: 25,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'CladdaghCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '8.2g',
+      size: 'US Size 5-10'
+    },
+    {
+      id: '39',
+      name: 'Silver Coin Necklace',
+      description: 'Vintage-style coin pendant on silver chain',
+      price: 139.99,
+      category: 'Necklaces',
+      imageUrl: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Vintage Coins',
+      stock: 18,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'CoinCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '13.2g'
+    },
+    {
+      id: '40',
+      name: 'Silver Ear Cuffs Set',
+      description: 'Set of 3 silver ear cuffs for pierced and non-pierced ears',
+      price: 69.99,
+      category: 'Earrings',
+      imageUrl: 'https://images.unsplash.com/photo-1635767119909-145ba2077538?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Cuff Collection',
+      stock: 40,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'CuffCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '2.8g total'
+    },
+    {
+      id: '41',
+      name: 'Silver Birthstone Ring',
+      description: 'Customizable birthstone ring in silver setting',
+      price: 159.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1603561596112-db1dbe2a4d8b?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Birthstone Boutique',
+      stock: 30,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'BirthCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '8.5g',
+      gemstone: 'Various birthstones'
+    },
+    {
+      id: '42',
+      name: 'Silver Wrap Bracelet',
+      description: 'Leather and silver wrap bracelet with magnetic closure',
+      price: 99.99,
+      category: 'Bracelets',
+      imageUrl: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Wrap Artists',
+      stock: 25,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'WrapCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '14.1g',
+      size: 'Adjustable'
+    },
+    {
+      id: '43',
+      name: 'Silver Hamsa Pendant',
+      description: 'Protective Hamsa hand pendant with detailed engravings',
+      price: 89.99,
+      category: 'Pendants',
+      imageUrl: 'https://images.unsplash.com/photo-1609251135231-8e9b53b92983?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Sacred Symbols',
+      stock: 35,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'HamsaCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '6.7g'
+    },
+    {
+      id: '44',
+      name: 'Silver Cocktail Ring',
+      description: 'Large statement cocktail ring with multiple cubic zirconia',
+      price: 199.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1615655406736-b37c4fabf923?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Cocktail Collection',
+      stock: 15,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'CocktailCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '12.6g',
+      gemstone: 'Cubic Zirconia'
+    },
+    {
+      id: '45',
+      name: 'Silver Chandelier Earrings',
+      description: 'Dramatic chandelier earrings with crystal drops',
+      price: 149.99,
+      category: 'Earrings',
+      imageUrl: 'https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Chandelier Designs',
+      stock: 20,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'ChandelierCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '8.9g',
+      gemstone: 'Crystal'
+    },
+    {
+      id: '46',
+      name: 'Silver Midi Ring Set',
+      description: 'Set of 5 adjustable midi rings for above-knuckle wear',
+      price: 79.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1544216717-3bbf52512659?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Midi Collection',
+      stock: 35,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'MidiCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '3.2g total',
+      size: 'Adjustable'
+    },
+    {
+      id: '47',
+      name: 'Silver Lariat Necklace',
+      description: 'Elegant lariat style necklace with adjustable length',
+      price: 169.99,
+      category: 'Necklaces',
+      imageUrl: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Lariat Luxury',
+      stock: 22,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'LariatCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '15.3g',
+      size: 'Adjustable'
+    },
+    {
+      id: '48',
+      name: 'Silver Slave Bracelet',
+      description: 'Connected ring and bracelet chain in sterling silver',
+      price: 129.99,
+      category: 'Bracelets',
+      imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Chain Connections',
+      stock: 18,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'ConnectCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '19.4g',
+      size: 'Adjustable'
+    },
+    {
+      id: '49',
+      name: 'Silver Tassel Earrings',
+      description: 'Bohemian style tassel earrings with silver wire work',
+      price: 89.99,
+      category: 'Earrings',
+      imageUrl: 'https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Boho Designs',
+      stock: 30,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'TasselCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '5.6g'
+    },
+    {
+      id: '50',
+      name: 'Silver Signet Ring',
+      description: 'Classic signet ring with customizable engraving surface',
+      price: 149.99,
+      category: 'Rings',
+      imageUrl: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=400&h=300&fit=crop&crop=center',
+      vendor: 'Signet Specialists',
+      stock: 25,
+      type: 'B2C',
+      minQuantity: 1,
+      brand: 'SignetCraft',
+      metal: 'Sterling Silver',
+      purity: '925',
+      weight: '10.8g',
+      size: 'US Size 6-12'
+    }
+  ];
+
+  constructor() { }
+
+  getProducts(): Observable<Product[]> {
+    return of(this.products);
+  }
+
+  getProductById(id: string): Observable<Product | undefined> {
+    return of(this.products.find(product => product.id === id));
+  }
+
+  getProductsByType(type: 'B2B' | 'B2C'): Observable<Product[]> {
+    return of(this.products.filter(product => product.type === type));
+  }
+
+  getProductsByVendor(vendor: string): Observable<Product[]> {
+    return of(this.products.filter(product => product.vendor === vendor));
+  }
+
+  getProductsByCategory(category: string): Observable<Product[]> {
+    return of(this.products.filter(product => product.category === category));
+  }
+
+  searchProducts(query: string): Observable<Product[]> {
+    const searchTerm = query.toLowerCase();
+    return of(this.products.filter(product => 
+      product.name.toLowerCase().includes(searchTerm) ||
+      product.description.toLowerCase().includes(searchTerm) ||
+      product.category.toLowerCase().includes(searchTerm) ||
+      product.brand?.toLowerCase().includes(searchTerm)
+    ));
+  }
+
+  getCategories(): Observable<string[]> {
+    const categories = [...new Set(this.products.map(product => product.category))];
+    return of(categories);
+  }
+
+  getVendors(): Observable<string[]> {
+    const vendors = [...new Set(this.products.map(product => product.vendor))];
+    return of(vendors);
+  }
+}

@@ -1,0 +1,121 @@
+<div class="order-container" *ngIf="product">
+  <mat-card class="order-card">
+    <mat-card-header>
+      <mat-card-title>Place Order</mat-card-title>
+      <mat-card-subtitle>{{ product.name }}</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <!-- Product Summary -->
+      <div class="product-summary">
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="product-meta">
+            <span class="badge" [ngClass]="product.type.toLowerCase()">{{ product.type }}</span>
+            <span class="vendor">Vendor: {{ product.vendor }}</span>
+            <span class="price">${{ product.price | number:'1.2-2' }}</span>
+          </div>
+          <div class="stock-info">
+            <span>Available Stock: {{ product.stock }}</span>
+            <span *ngIf="product.minQuantity > 1">Minimum Order: {{ product.minQuantity }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Form -->
+      <form [formGroup]="orderForm" (ngSubmit)="onSubmit()" class="order-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Customer Name</mat-label>
+            <input matInput formControlName="customerName" required>
+            <mat-error *ngIf="orderForm.get('customerName')?.hasError('required')">
+              Customer name is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="customerEmail" required>
+            <mat-error *ngIf="orderForm.get('customerEmail')?.hasError('required')">
+              Email is required
+            </mat-error>
+            <mat-error *ngIf="orderForm.get('customerEmail')?.hasError('email')">
+              Please enter a valid email
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Phone Number</mat-label>
+            <input matInput formControlName="customerPhone" required>
+            <mat-error *ngIf="orderForm.get('customerPhone')?.hasError('required')">
+              Phone number is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Customer Type</mat-label>
+            <mat-select formControlName="customerType" (selectionChange)="onCustomerTypeChange()">
+              <mat-option value="B2C">B2C (Retail Customer)</mat-option>
+              <mat-option value="B2B">B2B (Business Customer)</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="quantity-field">
+            <mat-label>Quantity</mat-label>
+            <input matInput type="number" formControlName="quantity" required>
+            <mat-hint>Min: {{ product.minQuantity }}, Max: {{ product.stock }}</mat-hint>
+            <mat-error *ngIf="orderForm.get('quantity')?.hasError('required')">
+              Quantity is required
+            </mat-error>
+            <mat-error *ngIf="orderForm.get('quantity')?.hasError('min')">
+              Minimum quantity is {{ product.minQuantity }}
+            </mat-error>
+            <mat-error *ngIf="orderForm.get('quantity')?.hasError('max')">
+              Maximum available quantity is {{ product.stock }}
+            </mat-error>
+          </mat-form-field>
+
+          <div class="total-section">
+            <h3>Order Total: ${{ calculateTotal() | number:'1.2-2' }}</h3>
+          </div>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Shipping Address</mat-label>
+          <textarea matInput rows="3" formControlName="shippingAddress" required></textarea>
+          <mat-error *ngIf="orderForm.get('shippingAddress')?.hasError('required')">
+            Shipping address is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Notes (Optional)</mat-label>
+          <textarea matInput rows="2" formControlName="notes" placeholder="Any special instructions or requirements"></textarea>
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="actions">
+      <button mat-button type="button" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Products
+      </button>
+      <button mat-raised-button color="primary" 
+              (click)="onSubmit()" 
+              [disabled]="!orderForm.valid || loading">
+        <mat-icon>shopping_cart</mat-icon>
+        {{ loading ? 'Processing...' : 'Place Order' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+<div *ngIf="!product" class="loading">
+  <mat-spinner></mat-spinner>
+  <p>Loading product details...</p>
+</div>

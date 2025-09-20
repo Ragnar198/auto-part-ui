@@ -1,0 +1,101 @@
+<div class="cart-container">
+  <div class="cart-header">
+    <h1><mat-icon>shopping_cart</mat-icon> <span>{{ 'cart.shopping-cart' | translate }}</span></h1>
+    <button mat-button color="primary" (click)="continueShopping()">
+      <mat-icon>arrow_back</mat-icon>
+      <span>{{ 'cart.continue-shopping' | translate }}</span>
+    </button>
+  </div>
+
+  <div *ngIf="cart.items.length > 0; else emptyCart">
+    <!-- Cart Items -->
+    <mat-card class="cart-items-card">
+      <mat-card-content>
+        <div class="cart-item" *ngFor="let item of cart.items">
+          <div class="item-image">
+            <img [src]="item.product.imageUrl" [alt]="item.product.name">
+          </div>
+          
+          <div class="item-details">
+            <h3>{{ item.product.name }}</h3>
+            <p class="item-description">{{ item.product.description }}</p>
+            <div class="item-meta">
+              <span class="badge" [ngClass]="item.product.type.toLowerCase()">{{ item.product.type }}</span>
+              <span class="vendor"><span i18n="@@product.by-vendor">by</span> {{ item.product.vendor }}</span>
+            </div>
+            <div class="item-price">
+              <span class="unit-price">${{ item.product.price | number:'1.2-2' }} <span i18n="@@cart.each">each</span></span>
+            </div>
+          </div>
+
+          <div class="item-controls">
+            <div class="quantity-control">
+              <button mat-icon-button 
+                      (click)="updateQuantity(item, item.quantity - 1)"
+                      [disabled]="item.quantity <= item.product.minQuantity">
+                <mat-icon>remove</mat-icon>
+              </button>
+              <span class="quantity">{{ item.quantity }}</span>
+              <button mat-icon-button 
+                      (click)="updateQuantity(item, item.quantity + 1)"
+                      [disabled]="item.quantity >= item.product.stock">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+            
+            <div class="item-total">
+              <strong>${{ getItemSubtotal(item) | number:'1.2-2' }}</strong>
+            </div>
+            
+            <button mat-icon-button color="warn" (click)="removeItem(item)" class="remove-btn">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Cart Summary -->
+    <mat-card class="cart-summary-card">
+      <mat-card-content>
+        <h2 i18n="@@cart.order-summary">Order Summary</h2>
+        <div class="summary-row">
+          <span i18n="@@cart.items">Items ({{ cart.totalItems }})</span>
+          <span>${{ cart.totalAmount | number:'1.2-2' }}</span>
+        </div>
+        <div class="summary-row shipping">
+          <span i18n="@@cart.shipping">Shipping</span>
+          <span i18n="@@cart.calculated-at-checkout">Calculated at checkout</span>
+        </div>
+        <div class="summary-row total">
+          <span><strong i18n="@@cart.total">Total</strong></span>
+          <span><strong>${{ cart.totalAmount | number:'1.2-2' }}</strong></span>
+        </div>
+        
+        <div class="cart-actions">
+          <button mat-button (click)="clearCart()" color="warn">
+            <mat-icon>clear</mat-icon>
+            <span i18n="@@cart.clear-cart">Clear Cart</span>
+          </button>
+          <button mat-raised-button color="primary" (click)="proceedToCheckout()" class="checkout-btn">
+            <mat-icon>payment</mat-icon>
+            <span i18n="@@cart.proceed-to-checkout">Proceed to Checkout</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Empty Cart -->
+  <ng-template #emptyCart>
+    <div class="empty-cart">
+      <mat-icon class="empty-icon">shopping_cart</mat-icon>
+      <h2>{{ 'cart.empty-cart' | translate }}</h2>
+      <p>{{ 'cart.start-adding-products' | translate }}</p>
+      <button mat-raised-button color="primary" (click)="continueShopping()">
+        <mat-icon>shopping_bag</mat-icon>
+        <span>{{ 'cart.browse-products' | translate }}</span>
+      </button>
+    </div>
+  </ng-template>
+</div>

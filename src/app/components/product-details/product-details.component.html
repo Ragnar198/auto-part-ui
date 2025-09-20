@@ -1,0 +1,111 @@
+<div class="product-details-container" *ngIf="product">
+  <div class="nav-section">
+    <button mat-icon-button class="back-button" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>{{ product.name }}</h1>
+  </div>
+
+  <div class="product-content">
+    <!-- Product Images -->
+    <div class="image-section">
+      <div class="main-image">
+        <img [src]="product.images[selectedImageIndex]" [alt]="product.name" class="product-image">
+      </div>
+      <div class="image-thumbnails" *ngIf="product.images.length > 1">
+        <div 
+          *ngFor="let image of product.images; let i = index"
+          class="thumbnail"
+          [class.active]="i === selectedImageIndex"
+          (click)="selectImage(i)">
+          <img [src]="image" [alt]="product.name" class="thumbnail-image">
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Information -->
+    <div class="info-section">
+      <div class="brand">{{ product.brand }}</div>
+      
+      <div class="rating">
+        <mat-icon *ngFor="let star of [1,2,3,4,5]" 
+                 [class.filled]="star <= product.rating"
+                 class="star">
+          star
+        </mat-icon>
+        <span class="rating-text">({{ product.rating }}/5)</span>
+      </div>
+
+      <div class="price">
+        <span class="current-price">${{ product.price }}</span>
+        <span class="original-price" *ngIf="product.originalPrice">${{ product.originalPrice }}</span>
+      </div>
+
+      <!-- Specifications -->
+      <div class="specifications">
+        <h3>{{ 'product.specifications' | translate }}</h3>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <mat-icon>memory</mat-icon>
+            <span>{{ product.ram }}</span>
+          </div>
+          <div class="spec-item">
+            <mat-icon>storage</mat-icon>
+            <span>{{ product.storage }}</span>
+          </div>
+          <div class="spec-item">
+            <mat-icon>computer</mat-icon>
+            <span>{{ product.processor }}</span>
+          </div>
+          <div class="spec-item">
+            <mat-icon>monitor</mat-icon>
+            <span>{{ product.display }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quantity Selector -->
+      <div class="quantity-section">
+        <label>{{ 'product.quantity' | translate }}:</label>
+        <div class="quantity-controls">
+          <button mat-icon-button (click)="decreaseQuantity()" [disabled]="quantity <= 1">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span class="quantity">{{ quantity }}</span>
+          <button mat-icon-button (click)="increaseQuantity()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button mat-raised-button color="primary" class="add-to-cart-btn" (click)="addToCart()">
+          <mat-icon>shopping_cart</mat-icon>
+          {{ 'product.addToCart' | translate }}
+        </button>
+        <button mat-raised-button color="accent" class="buy-now-btn" routerLink="/checkout">
+          <mat-icon>shopping_bag</mat-icon>
+          {{ 'product.buyNow' | translate }}
+        </button>
+      </div>
+
+      <!-- Product Description -->
+      <div class="description">
+        <h3>{{ 'product.description' | translate }}</h3>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <!-- Vendor Information -->
+      <div class="vendor-info">
+        <h3>{{ 'product.vendor' | translate }}</h3>
+        <p>{{ 'product.soldBy' | translate }}: {{ product.vendor }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading" *ngIf="!product">
+  <mat-icon class="loading-icon">laptop</mat-icon>
+  <p>{{ 'common.loading' | translate }}</p>
+</div>

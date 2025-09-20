@@ -1,0 +1,318 @@
+.checkout-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.checkout-header {
+  margin-bottom: 32px;
+  
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #4a148c;
+    margin-bottom: 24px;
+    
+    mat-icon {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+.step-indicator {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+  
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      right: -50%;
+      width: 100%;
+      height: 2px;
+      background: #ddd;
+      z-index: 0;
+    }
+    
+    &.completed::after {
+      background: #4a148c;
+    }
+    
+    span {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ddd;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    &.active span {
+      background: #4a148c;
+    }
+    
+    &.completed span {
+      background: #4caf50;
+    }
+    
+    label {
+      font-size: 0.9em;
+      color: #666;
+      text-align: center;
+    }
+    
+    &.active label {
+      color: #4a148c;
+      font-weight: 500;
+    }
+  }
+}
+
+.checkout-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.checkout-forms {
+  .step-card {
+    min-height: 400px;
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+      
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .full-width {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    
+    .shipping-options {
+      margin: 24px 0;
+      
+      h3 {
+        margin-bottom: 16px;
+        color: #333;
+      }
+      
+      mat-checkbox {
+        display: block;
+        margin-bottom: 12px;
+      }
+    }
+    
+    .review-section {
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      h3 {
+        color: #4a148c;
+        margin-bottom: 12px;
+      }
+      
+      p {
+        margin: 4px 0;
+        color: #666;
+      }
+    }
+    
+    .order-items {
+      margin: 16px 0;
+    }
+    
+    .review-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      
+      img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+      
+      .item-info {
+        h4 {
+          margin: 0 0 4px 0;
+          color: #333;
+        }
+        
+        p {
+          margin: 2px 0;
+          font-size: 0.9em;
+        }
+        
+        .price {
+          color: #4a148c;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+.order-summary {
+  .summary-items {
+    margin-bottom: 24px;
+  }
+  
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+  
+  .summary-totals {
+    border-top: 2px solid #eee;
+    padding-top: 16px;
+  }
+  
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    
+    &.total {
+      border-top: 1px solid #4a148c;
+      margin-top: 8px;
+      padding-top: 12px;
+      font-size: 1.1em;
+      color: #4a148c;
+    }
+  }
+  
+  .shipping-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px;
+    background: #e8f5e8;
+    border-radius: 4px;
+    color: #2e7d32;
+    font-size: 0.9em;
+    
+    mat-icon {
+      color: #4caf50;
+    }
+  }
+}
+
+mat-card-actions {
+  padding: 16px 24px;
+  
+  &.actions-space-between {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  &[align="end"] {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+// Loading spinner in button
+button mat-spinner {
+  margin-right: 8px;
+}
+
+// Vehicle Information Styles
+.compatibility-check {
+  margin-top: 16px;
+  padding: 16px;
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  
+  mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+  }
+  
+  .warning-content {
+    flex: 1;
+    
+    strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #856404;
+    }
+    
+    p {
+      margin: 0;
+      color: #856404;
+      font-size: 0.9em;
+      line-height: 1.4;
+    }
+  }
+}
+
+// Update theme colors for HLI
+.checkout-header h1 {
+  color: #6366f1; // HLI Purple
+}
+
+.step-indicator {
+  .step {
+    &.completed::after {
+      background: #6366f1; // HLI Purple
+    }
+    
+    span {
+      &.active,
+      &.completed {
+        background-color: #6366f1; // HLI Purple
+      }
+    }
+  }
+}
+
+.summary-row.total {
+  color: #6366f1; // HLI Purple
+  border-top: 1px solid #6366f1;
+}

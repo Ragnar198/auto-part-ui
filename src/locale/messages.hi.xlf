@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" target-language="hi" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="menu.products" datatype="html">
+        <source>Products</source>
+        <target>उत्पाद</target>
+      </trans-unit>
+      <trans-unit id="menu.vendor-dashboard" datatype="html">
+        <source>Vendor Dashboard</source>
+        <target>विक्रेता डैशबोर्ड</target>
+      </trans-unit>
+      <trans-unit id="language.english" datatype="html">
+        <source>English</source>
+        <target>अंग्रेजी</target>
+      </trans-unit>
+      <trans-unit id="language.hindi" datatype="html">
+        <source>हिंदी</source>
+        <target>हिंदी</target>
+      </trans-unit>
+      <trans-unit id="language.spanish" datatype="html">
+        <source>Español</source>
+        <target>स्पेनिश</target>
+      </trans-unit>
+      <trans-unit id="product.catalog.title" datatype="html">
+        <source>HLI Silver Jewelry Collection</source>
+        <target>HLI रजत आभूषण संग्रह</target>
+      </trans-unit>
+      <trans-unit id="filter.all-products" datatype="html">
+        <source>All Products</source>
+        <target>सभी उत्पाद</target>
+      </trans-unit>
+      <trans-unit id="filter.b2c-retail" datatype="html">
+        <source>B2C (Retail)</source>
+        <target>B2C (खुदरा)</target>
+      </trans-unit>
+      <trans-unit id="filter.b2b-wholesale" datatype="html">
+        <source>B2B (Wholesale)</source>
+        <target>B2B (थोक)</target>
+      </trans-unit>
+      <trans-unit id="product.by-vendor" datatype="html">
+        <source>by</source>
+        <target>द्वारा</target>
+      </trans-unit>
+      <trans-unit id="product.stock" datatype="html">
+        <source>Stock: <x id="INTERPOLATION" equiv-text="{{ product.stock }}"/></source>
+        <target>स्टॉक: <x id="INTERPOLATION" equiv-text="{{ product.stock }}"/></target>
+      </trans-unit>
+      <trans-unit id="product.min-quantity" datatype="html">
+        <source>Min. Quantity:</source>
+        <target>न्यूनतम मात्रा:</target>
+      </trans-unit>
+      <trans-unit id="product.add-to-cart" datatype="html">
+        <source>Add to Cart</source>
+        <target>कार्ट में जोड़ें</target>
+      </trans-unit>
+      <trans-unit id="product.order-now" datatype="html">
+        <source>Order Now</source>
+        <target>अभी ऑर्डर करें</target>
+      </trans-unit>
+      <trans-unit id="product.no-products-found" datatype="html">
+        <source>No products found</source>
+        <target>कोई उत्पाद नहीं मिला</target>
+      </trans-unit>
+      <trans-unit id="product.try-adjusting-filter" datatype="html">
+        <source>Try adjusting your filter selection.</source>
+        <target>अपनी फ़िल्टर चयन को समायोजित करने का प्रयास करें।</target>
+      </trans-unit>
+      <trans-unit id="cart.shopping-cart" datatype="html">
+        <source>Shopping Cart</source>
+        <target>शॉपिंग कार्ट</target>
+      </trans-unit>
+      <trans-unit id="cart.continue-shopping" datatype="html">
+        <source>Continue Shopping</source>
+        <target>खरीदारी जारी रखें</target>
+      </trans-unit>
+      <trans-unit id="cart.each" datatype="html">
+        <source>each</source>
+        <target>प्रत्येक</target>
+      </trans-unit>
+      <trans-unit id="cart.order-summary" datatype="html">
+        <source>Order Summary</source>
+        <target>ऑर्डर सारांश</target>
+      </trans-unit>
+      <trans-unit id="cart.items" datatype="html">
+        <source>Items (<x id="INTERPOLATION" equiv-text="{{ cart.totalItems }}"/>)</source>
+        <target>आइटम (<x id="INTERPOLATION" equiv-text="{{ cart.totalItems }}"/>)</target>
+      </trans-unit>
+      <trans-unit id="cart.shipping" datatype="html">
+        <source>Shipping</source>
+        <target>शिपिंग</target>
+      </trans-unit>
+      <trans-unit id="cart.calculated-at-checkout" datatype="html">
+        <source>Calculated at checkout</source>
+        <target>चेकआउट पर गणना की गई</target>
+      </trans-unit>
+      <trans-unit id="cart.total" datatype="html">
+        <source>Total</source>
+        <target>कुल</target>
+      </trans-unit>
+      <trans-unit id="cart.clear-cart" datatype="html">
+        <source>Clear Cart</source>
+        <target>कार्ट साफ़ करें</target>
+      </trans-unit>
+      <trans-unit id="cart.proceed-to-checkout" datatype="html">
+        <source>Proceed to Checkout</source>
+        <target>चेकआउट पर जाएं</target>
+      </trans-unit>
+      <trans-unit id="cart.empty-cart" datatype="html">
+        <source>Your cart is empty</source>
+        <target>आपका कार्ट खाली है</target>
+      </trans-unit>
+      <trans-unit id="cart.start-adding-products" datatype="html">
+        <source>Start adding some beautiful crochet products to your cart!</source>
+        <target>अपने कार्ट में कुछ सुंदर क्रोशे उत्पाद जोड़ना शुरू करें!</target>
+      </trans-unit>
+      <trans-unit id="cart.browse-products" datatype="html">
+        <source>Browse Products</source>
+        <target>उत्पाद ब्राउज़ करें</target>
+      </trans-unit>
+      <trans-unit id="checkout.title" datatype="html">
+        <source>Checkout</source>
+        <target>चेकआउट</target>
+      </trans-unit>
+      <trans-unit id="checkout.customer-info" datatype="html">
+        <source>Customer Info</source>
+        <target>ग्राहक जानकारी</target>
+      </trans-unit>
+      <trans-unit id="checkout.delivery-info" datatype="html">
+        <source>Delivery Info</source>
+        <target>डिलीवरी जानकारी</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

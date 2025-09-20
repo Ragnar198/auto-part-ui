@@ -1,0 +1,154 @@
+<div class="product-header">
+  <h1>{{ 'product.catalog.title' | translate }}</h1>
+  
+  <!-- Jewelry Collection Filters -->
+  <div class="jewelry-search-section">
+    <h3><mat-icon>diamond</mat-icon> Browse Our HLI Silver Jewelry Collection</h3>
+    <div class="jewelry-filters">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Design Style</mat-label>
+        <mat-select [(value)]="selectedDesignStyle" (selectionChange)="applyFilter()">
+          <mat-option [value]="null">All Designs</mat-option>
+          <mat-option value="latest">Latest Design</mat-option>
+          <mat-option value="vintage">Vintage</mat-option>
+          <mat-option value="modern">Modern</mat-option>
+          <mat-option value="classic">Classic</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Metal Type</mat-label>
+        <mat-select [(value)]="selectedMetal" (selectionChange)="applyFilter()">
+          <mat-option value="">All Metals</mat-option>
+          <mat-option value="Sterling Silver">Sterling Silver</mat-option>
+          <mat-option value="Silver Plated">Silver Plated</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Category</mat-label>
+        <mat-select [(value)]="selectedCategory" (selectionChange)="onCategoryChange()">
+          <mat-option value="">All Categories</mat-option>
+          <mat-option *ngFor="let category of availableCategories" [value]="category">
+            {{ category }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="filter-actions">
+        <button mat-stroked-button (click)="clearJewelryFilters()" [disabled]="!selectedDesignStyle && !selectedMetal">
+          <mat-icon>clear</mat-icon>
+          Clear Jewelry Filters
+        </button>
+        <button mat-stroked-button color="warn" (click)="clearAllFilters()">
+          <mat-icon>clear_all</mat-icon>
+          Clear All
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Filters Display -->
+    <div class="active-filters" *ngIf="selectedDesignStyle || selectedMetal || selectedCategory">
+      <span class="filter-label">Active Filters:</span>
+      <mat-chip-set>
+        <mat-chip *ngIf="selectedDesignStyle" removable (removed)="selectedDesignStyle = null; applyFilter()">
+          {{ selectedDesignStyle }}
+          <mat-icon matChipRemove>cancel</mat-icon>
+        </mat-chip>
+        <mat-chip *ngIf="selectedMetal" removable (removed)="selectedMetal = ''; applyFilter()">
+          {{ selectedMetal }}
+          <mat-icon matChipRemove>cancel</mat-icon>
+        </mat-chip>
+        <mat-chip *ngIf="selectedCategory" removable (removed)="selectedCategory = ''; applyFilter()">
+          {{ selectedCategory }}
+          <mat-icon matChipRemove>cancel</mat-icon>
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+  </div>
+
+  <!-- Customer Type Filter Tabs -->
+  <div class="filter-tabs">
+    <mat-tab-group (selectedTabChange)="onFilterChange($event.index === 0 ? 'all' : $event.index === 1 ? 'B2C' : 'B2B')">
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <span>{{ 'filter.all-products' | translate }}</span>
+        </ng-template>
+      </mat-tab>
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <span>{{ 'filter.b2c-retail' | translate }}</span>
+        </ng-template>
+      </mat-tab>
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <span>{{ 'filter.b2b-wholesale' | translate }}</span>
+        </ng-template>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+
+  <!-- Results Summary -->
+  <div class="results-summary">
+    <p>{{ filteredProducts.length }} {{ filteredProducts.length === 1 ? 'item' : 'items' }} found
+      <span *ngIf="selectedDesignStyle || selectedMetal || selectedCategory">
+        for 
+        <strong>{{ selectedDesignStyle ? selectedDesignStyle + ' ' : '' }}{{ selectedMetal ? selectedMetal + ' ' : '' }}{{ selectedCategory ? selectedCategory : '' }}</strong>
+      </span>
+    </p>
+  </div>
+</div>
+
+<div class="product-grid">
+  <mat-card *ngFor="let product of filteredProducts" class="product-card">
+    <img mat-card-image [src]="product.imageUrl" [alt]="product.name" class="product-image">
+    <mat-card-header>
+      <mat-card-title>{{ product.name }}</mat-card-title>
+      <mat-card-subtitle>
+        <span class="badge" [ngClass]="product.type.toLowerCase()">{{ product.type }}</span>
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p>{{ product.description }}</p>
+      <div class="product-info">
+                <div class="jewelry-details" *ngIf="product.brand">
+          <p><strong>{{ 'product.brand' | translate }}</strong> {{ product.brand }}</p>
+          <p *ngIf="product.metal"><strong>Metal:</strong> {{ product.metal }}</p>
+          <p *ngIf="product.purity"><strong>Purity:</strong> {{ product.purity }}</p>
+          <p *ngIf="product.weight"><strong>Weight:</strong> {{ product.weight }}</p>
+          <p *ngIf="product.gemstone"><strong>Gemstone:</strong> {{ product.gemstone }}</p>
+          <p *ngIf="product.size"><strong>Size:</strong> {{ product.size }}</p>
+        </div>
+        <div class="product-details">
+          <span class="price">${{ product.price | number:'1.2-2' }}</span>
+          <span class="stock">{{ 'product.stock' | translate }} {{ product.stock }}</span>
+        </div>
+        <div class="category">
+          <mat-chip>{{ product.category }}</mat-chip>
+        </div>
+        <div class="min-quantity" *ngIf="product.minQuantity > 1">
+          <span>{{ 'product.min-quantity' | translate }}</span> {{ product.minQuantity }}
+        </div>
+        <div class="vendor-info">
+          <span>{{ 'product.by-vendor' | translate }}</span> {{ product.vendor }}
+        </div>
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-button color="primary" (click)="addToCart(product, $event)">
+        <mat-icon>add_shopping_cart</mat-icon>
+        <span>{{ 'product.add-to-cart' | translate }}</span>
+      </button>
+      <button mat-raised-button color="primary" (click)="orderProduct(product)">
+        <mat-icon>shopping_cart</mat-icon>
+        <span>{{ 'product.order-now' | translate }}</span>
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+<div *ngIf="filteredProducts.length === 0" class="no-products">
+  <mat-icon>inventory_2</mat-icon>
+  <h3>{{ 'product.no-products-found' | translate }}</h3>
+  <p>{{ 'product.try-adjusting-filter' | translate }}</p>
+</div>

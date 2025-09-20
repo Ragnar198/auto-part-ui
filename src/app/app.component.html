@@ -1,0 +1,31 @@
+<mat-toolbar color="primary">
+  <span>{{title}}</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/products">{{ 'menu.products' | translate }}</button>
+  <button mat-button routerLink="/vendor-dashboard">{{ 'menu.vendor-dashboard' | translate }}</button>
+  <button mat-icon-button routerLink="/cart" [matBadge]="cart.totalItems" matBadgeColor="accent" 
+          [matBadgeHidden]="cart.totalItems === 0">
+    <mat-icon>shopping_cart</mat-icon>
+  </button>
+  <div class="language-selector">
+    <button mat-icon-button [matMenuTriggerFor]="languageMenu" [matTooltip]="'Current language: ' + getCurrentLanguageName()">
+      <mat-icon>translate</mat-icon>
+    </button>
+    <mat-menu #languageMenu="matMenu">
+      <button mat-menu-item 
+              *ngFor="let lang of availableLanguages" 
+              (click)="switchLanguage(lang.code)"
+              [class.active-language]="currentLanguage === lang.code">
+        <mat-icon *ngIf="currentLanguage === lang.code">check</mat-icon>
+        <span>{{ lang.nativeName }}</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>
+
+<div class="container">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- Chatbot Component - Available on all pages -->
+<app-chatbot></app-chatbot>

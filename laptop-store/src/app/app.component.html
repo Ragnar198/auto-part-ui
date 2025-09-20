@@ -1,0 +1,49 @@
+<mat-toolbar color="primary" class="main-toolbar">
+  <button mat-icon-button routerLink="/" class="home-btn">
+    <mat-icon>laptop</mat-icon>
+  </button>
+  <span class="logo gradient-text">{{ title }}</span>
+  
+  <span class="spacer"></span>
+  
+  <nav class="nav-links">
+    <button mat-button routerLink="/products" class="nav-btn">
+      <mat-icon>devices</mat-icon>
+      {{ 'nav.products' | translate }}
+    </button>
+    <button mat-button routerLink="/vendor-dashboard" class="nav-btn">
+      <mat-icon>dashboard</mat-icon>
+      {{ 'nav.vendors' | translate }}
+    </button>
+  </nav>
+
+  <!-- Language Selector -->
+  <div class="language-selector">
+    <button mat-icon-button [matMenuTriggerFor]="languageMenu" 
+            [matTooltip]="'Current language: ' + getCurrentLanguageName()">
+      <mat-icon>translate</mat-icon>
+    </button>
+    <mat-menu #languageMenu="matMenu" class="language-menu">
+      <button mat-menu-item 
+              *ngFor="let lang of availableLanguages" 
+              (click)="switchLanguage(lang.code)"
+              [class.active-language]="currentLanguage === lang.code">
+        <mat-icon *ngIf="currentLanguage === lang.code">check</mat-icon>
+        <span>{{ lang.nativeName }}</span>
+      </button>
+    </mat-menu>
+  </div>
+
+  <!-- Cart Button -->
+  <button mat-icon-button routerLink="/cart" 
+          [matBadge]="(cart.cartCount$ | async) || 0" 
+          matBadgeColor="accent" 
+          [matBadgeHidden]="((cart.cartCount$ | async) || 0) === 0"
+          class="cart-btn neon-glow">
+    <mat-icon>shopping_cart</mat-icon>
+  </button>
+</mat-toolbar>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

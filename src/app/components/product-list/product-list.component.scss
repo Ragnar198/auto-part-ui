@@ -1,0 +1,268 @@
+.product-header {
+  margin-bottom: 30px;
+  
+  h1 {
+    color: #6366f1; // HLI Purple
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+}
+
+// Vehicle Search Section
+.vehicle-search-section {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid #e9ecef;
+  
+  h3 {
+    color: #c41e3a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    font-weight: 500;
+    
+    mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+.vehicle-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+  
+  .filter-field {
+    flex: 1;
+    min-width: 150px;
+    
+    @media (max-width: 768px) {
+      flex: 1 1 100%;
+    }
+  }
+  
+  .filter-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    
+    @media (max-width: 768px) {
+      width: 100%;
+      justify-content: center;
+    }
+    
+    button {
+      height: 40px; // Match form field height
+    }
+  }
+}
+
+.active-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  
+  .filter-label {
+    font-weight: 500;
+    color: #666;
+    white-space: nowrap;
+  }
+  
+  mat-chip-set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  mat-chip {
+    background-color: #c41e3a;
+    color: white;
+    
+    mat-icon {
+      color: white;
+    }
+  }
+}
+
+.results-summary {
+  text-align: center;
+  margin: 16px 0;
+  padding: 12px;
+  background: #e3f2fd;
+  border-radius: 8px;
+  
+  p {
+    margin: 0;
+    color: #1565c0;
+    font-weight: 500;
+    
+    strong {
+      color: #c41e3a;
+    }
+  }
+}
+
+.filter-tabs {
+  max-width: 600px;
+  margin: 0 auto 20px auto;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 24px;
+  margin: 20px 0;
+}
+
+.product-card {
+  transition: transform 0.2s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  }
+}
+
+.product-image {
+  height: 250px;
+  object-fit: cover;
+  width: 100%;
+  background: #f5f5f5;
+  
+  // Fallback for broken images
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 14px;
+  }
+  
+  &[src=""], &:not([src]) {
+    &::before {
+      content: "Image Loading...";
+    }
+  }
+}
+
+.product-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.price {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: #4a148c;
+}
+
+.stock {
+  color: #666;
+  font-size: 0.9em;
+}
+
+.category {
+  margin: 12px 0;
+}
+
+.jewelry-details {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  
+  p {
+    margin: 4px 0;
+    font-size: 0.9em;
+  }
+  
+  .compatibility {
+    margin-top: 8px;
+    
+    .compatibility-list {
+      display: block;
+      font-size: 0.85em;
+      color: #666;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+  }
+}
+
+.vendor-info {
+  font-size: 0.9em;
+  color: #666;
+  margin-top: 8px;
+}
+
+.min-quantity {
+  font-size: 0.9em;
+  color: #ff9800;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+mat-card-actions {
+  padding: 16px;
+  display: flex;
+  gap: 8px;
+  
+  button {
+    flex: 1;
+    
+    &:first-child {
+      background-color: transparent;
+      border: 1px solid #6366f1; // HLI Purple
+      color: #c41e3a;
+      
+      &:hover {
+        background-color: rgba(196, 30, 58, 0.1);
+      }
+    }
+    
+    &:last-child {
+      background-color: #6366f1; // HLI Purple
+      color: white;
+      
+      &:hover {
+        background-color: #a31729;
+      }
+    }
+  }
+}
+
+.no-products {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+  
+  h3 {
+    margin: 16px 0 8px 0;
+  }
+}

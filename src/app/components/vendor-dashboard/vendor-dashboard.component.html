@@ -1,0 +1,152 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>HLI Silver Jewelry Vendor Dashboard</h1>
+    <mat-form-field appearance="outline" class="vendor-select">
+      <mat-label>Select Parts Supplier</mat-label>
+      <mat-select [(value)]="selectedVendor" (selectionChange)="onVendorChange()">
+        <mat-option *ngFor="let vendor of vendors" [value]="vendor">
+          {{ vendor }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">shopping_cart</mat-icon>
+          <div class="stat-info">
+            <h3>{{ getOrderCount() }}</h3>
+            <p>Total Orders</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">attach_money</mat-icon>
+          <div class="stat-info">
+            <h3>${{ getTotalRevenue() | number:'1.2-2' }}</h3>
+            <p>Total Revenue</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon warning">pending</mat-icon>
+          <div class="stat-info">
+            <h3>{{ getPendingOrders() }}</h3>
+            <p>Pending Orders</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Orders Table -->
+  <mat-card class="orders-table-card">
+    <mat-card-header>
+      <mat-card-title>Orders for {{ selectedVendor }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="table-container">
+        <table mat-table [dataSource]="orders" class="orders-table">
+          <!-- Order ID Column -->
+          <ng-container matColumnDef="orderId">
+            <th mat-header-cell *matHeaderCellDef>Order ID</th>
+            <td mat-cell *matCellDef="let order">{{ order.id }}</td>
+          </ng-container>
+
+          <!-- Customer Column -->
+          <ng-container matColumnDef="customer">
+            <th mat-header-cell *matHeaderCellDef>Customer</th>
+            <td mat-cell *matCellDef="let order">
+              <div class="customer-info">
+                <span class="customer-name">{{ order.customerName }}</span>
+                <span class="badge" [ngClass]="order.customerType.toLowerCase()">{{ order.customerType }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Product Column -->
+          <ng-container matColumnDef="product">
+            <th mat-header-cell *matHeaderCellDef>Products</th>
+            <td mat-cell *matCellDef="let order">
+              <div *ngFor="let item of order.items" class="product-item">
+                {{ item.product.name }}
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Quantity Column -->
+          <ng-container matColumnDef="quantity">
+            <th mat-header-cell *matHeaderCellDef>Quantity</th>
+            <td mat-cell *matCellDef="let order">
+              <div *ngFor="let item of order.items">
+                {{ item.quantity }}
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Total Column -->
+          <ng-container matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef>Total</th>
+            <td mat-cell *matCellDef="let order">
+              <span class="total-amount">${{ order.totalAmount | number:'1.2-2' }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let order">
+              <mat-chip [color]="getStatusColor(order.status)" selected>
+                {{ order.status | titlecase }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Date Column -->
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Order Date</th>
+            <td mat-cell *matCellDef="let order">
+              {{ order.orderDate | date:'short' }}
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let order">
+              <mat-form-field appearance="outline" class="status-select">
+                <mat-select [value]="order.status" (selectionChange)="updateOrderStatus(order.id, $event.value)">
+                  <mat-option value="pending">Pending</mat-option>
+                  <mat-option value="confirmed">Confirmed</mat-option>
+                  <mat-option value="processing">Processing</mat-option>
+                  <mat-option value="shipped">Shipped</mat-option>
+                  <mat-option value="delivered">Delivered</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <div *ngIf="orders.length === 0" class="no-orders">
+        <mat-icon>inventory_2</mat-icon>
+        <h3>No orders found</h3>
+        <p>There are no orders for {{ selectedVendor }} yet.</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,154 @@
+<div class="cart-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    <h1>{{ 'cart.title' | translate }}</h1>
+    <div class="cart-summary" *ngIf="cartCount$ | async as count">
+      <span>{{ count }} item(s) in cart</span>
+    </div>
+  </div>
+
+  <!-- Cart Items -->
+  <div class="cart-content" *ngIf="cartItems$ | async as items">
+    <!-- Empty Cart State -->
+    <div class="empty-cart" *ngIf="items.length === 0">
+      <mat-icon class="empty-icon">shopping_cart</mat-icon>
+      <h2>{{ 'cart.empty' | translate }}</h2>
+      <p>Add some amazing laptops to your cart and they'll show up here.</p>
+      <button mat-raised-button color="primary" (click)="continueShopping()">
+        <mat-icon>laptop</mat-icon>
+        Continue Shopping
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="cart-items" *ngIf="items.length > 0">
+      <div class="cart-item" *ngFor="let item of items">
+        <!-- Product Image -->
+        <div class="item-image-container">
+          <img [src]="item.product.image" [alt]="item.product.name" class="item-image">
+        </div>
+
+        <!-- Product Details -->
+        <div class="item-details">
+          <div class="item-brand">{{ item.product.brand }}</div>
+          <h3 class="item-name">{{ item.product.name }}</h3>
+          
+          <!-- Key Specs -->
+          <div class="item-specs">
+            <div class="spec-chip">
+              <mat-icon>memory</mat-icon>
+              <span>{{ item.product.processor }}</span>
+            </div>
+            <div class="spec-chip">
+              <mat-icon>storage</mat-icon>
+              <span>{{ item.product.memory }}</span>
+            </div>
+            <div class="spec-chip">
+              <mat-icon>monitor</mat-icon>
+              <span>{{ item.product.display }}</span>
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="item-price">
+            <span class="current-price">{{ formatPrice(item.product.price) }}</span>
+            <span class="original-price" *ngIf="item.product.originalPrice > item.product.price">
+              {{ formatPrice(item.product.originalPrice) }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Quantity Controls -->
+        <div class="quantity-controls">
+          <label>Quantity</label>
+          <div class="quantity-selector">
+            <button mat-icon-button 
+                    (click)="updateQuantity(item.product.id, item.quantity - 1)"
+                    [disabled]="item.quantity <= 1"
+                    class="quantity-btn">
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span class="quantity-display">{{ item.quantity }}</span>
+            <button mat-icon-button 
+                    (click)="updateQuantity(item.product.id, item.quantity + 1)"
+                    class="quantity-btn">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Item Total -->
+        <div class="item-total">
+          <div class="total-label">Total</div>
+          <div class="total-price">{{ formatPrice(getItemTotal(item)) }}</div>
+        </div>
+
+        <!-- Remove Button -->
+        <div class="item-actions">
+          <button mat-icon-button 
+                  color="warn"
+                  (click)="removeItem(item.product.id)"
+                  class="remove-btn"
+                  matTooltip="Remove from cart">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary-section" *ngIf="items.length > 0">
+      <div class="summary-card">
+        <h3>Order Summary</h3>
+        
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span>{{ (cartTotal$ | async) | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+        
+        <div class="summary-line">
+          <span>Shipping</span>
+          <span class="free-shipping">FREE</span>
+        </div>
+        
+        <div class="summary-line">
+          <span>Tax (estimated)</span>
+          <span>{{ ((cartTotal$ | async)! * 0.08) | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+        
+        <mat-divider></mat-divider>
+        
+        <div class="summary-line total-line">
+          <span>{{ 'cart.total' | translate }}</span>
+          <span class="total-amount">{{ ((cartTotal$ | async)! * 1.08) | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="cart-actions">
+          <button mat-stroked-button 
+                  (click)="clearCart()"
+                  class="clear-cart-btn">
+            <mat-icon>clear_all</mat-icon>
+            Clear Cart
+          </button>
+          
+          <button mat-raised-button 
+                  color="primary"
+                  (click)="proceedToCheckout()"
+                  class="checkout-btn">
+            <mat-icon>payment</mat-icon>
+            {{ 'cart.checkout' | translate }}
+          </button>
+        </div>
+
+        <!-- Continue Shopping -->
+        <button mat-stroked-button 
+                (click)="continueShopping()"
+                class="continue-shopping-btn">
+          <mat-icon>keyboard_arrow_left</mat-icon>
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

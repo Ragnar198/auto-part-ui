@@ -1,0 +1,235 @@
+<div class="checkout-container">
+  <!-- Header with Step Indicator -->
+  <div class="checkout-header">
+    <button mat-icon-button class="back-button" (click)="goToCart()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>{{ 'checkout.title' | translate }}</h1>
+    
+    <div class="step-indicator">
+      <div class="step" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
+        <div class="step-number">1</div>
+        <span>{{ 'checkout.shipping' | translate }}</span>
+      </div>
+      <div class="step" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
+        <div class="step-number">2</div>
+        <span>{{ 'checkout.payment' | translate }}</span>
+      </div>
+      <div class="step" [class.active]="currentStep === 3">
+        <div class="step-number">3</div>
+        <span>{{ 'checkout.review' | translate }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="checkout-content">
+    <!-- Order Summary Sidebar -->
+    <div class="order-summary">
+      <h3>{{ 'checkout.orderSummary' | translate }}</h3>
+      
+      <div class="cart-items">
+        <div *ngFor="let item of cartItems" class="cart-item">
+          <img [src]="item.product.imageUrl" [alt]="item.product.name" class="item-image">
+          <div class="item-details">
+            <h4>{{ item.product.name }}</h4>
+            <p class="brand">{{ item.product.brand }}</p>
+            <div class="quantity-price">
+              <span class="quantity">Qty: {{ item.quantity }}</span>
+              <span class="price">${{ item.totalPrice }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="total-section">
+        <div class="subtotal">
+          <span>{{ 'checkout.subtotal' | translate }}</span>
+          <span>${{ totalAmount }}</span>
+        </div>
+        <div class="shipping">
+          <span>{{ 'checkout.shipping' | translate }}</span>
+          <span>{{ totalAmount > 100 ? 'Free' : '$9.99' }}</span>
+        </div>
+        <div class="total">
+          <span>{{ 'checkout.total' | translate }}</span>
+          <span>${{ totalAmount > 100 ? totalAmount : totalAmount + 9.99 }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="checkout-main">
+      <!-- Step 1: Shipping Information -->
+      <div *ngIf="currentStep === 1" class="checkout-step">
+        <h2>{{ 'checkout.shippingInfo' | translate }}</h2>
+        
+        <form class="checkout-form">
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'checkout.firstName' | translate }}</mat-label>
+              <input matInput [(ngModel)]="customerInfo.firstName" name="firstName" required>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'checkout.lastName' | translate }}</mat-label>
+              <input matInput [(ngModel)]="customerInfo.lastName" name="lastName" required>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'checkout.email' | translate }}</mat-label>
+              <input matInput type="email" [(ngModel)]="customerInfo.email" name="email" required>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'checkout.phone' | translate }}</mat-label>
+              <input matInput type="tel" [(ngModel)]="customerInfo.phone" name="phone" required>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'checkout.address' | translate }}</mat-label>
+            <input matInput [(ngModel)]="customerInfo.address" name="address" required>
+          </mat-form-field>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'checkout.city' | translate }}</mat-label>
+              <input matInput [(ngModel)]="customerInfo.city" name="city" required>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'checkout.state' | translate }}</mat-label>
+              <input matInput [(ngModel)]="customerInfo.state" name="state" required>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'checkout.zipCode' | translate }}</mat-label>
+              <input matInput [(ngModel)]="customerInfo.zipCode" name="zipCode" required>
+            </mat-form-field>
+          </div>
+        </form>
+
+        <div class="step-actions">
+          <button mat-raised-button color="primary" 
+                  [disabled]="!isCustomerInfoValid()" 
+                  (click)="nextStep()">
+            {{ 'checkout.continue' | translate }}
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Payment Information -->
+      <div *ngIf="currentStep === 2" class="checkout-step">
+        <h2>{{ 'checkout.paymentInfo' | translate }}</h2>
+        
+        <form class="checkout-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'checkout.cardHolderName' | translate }}</mat-label>
+            <input matInput [(ngModel)]="paymentInfo.cardHolderName" name="cardHolderName" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'checkout.cardNumber' | translate }}</mat-label>
+            <input matInput 
+                   [(ngModel)]="paymentInfo.cardNumber" 
+                   name="cardNumber" 
+                   placeholder="1234 5678 9012 3456"
+                   maxlength="19"
+                   (input)="formatCardNumber($event)"
+                   required>
+            <mat-icon matSuffix>credit_card</mat-icon>
+          </mat-form-field>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'checkout.expiryDate' | translate }}</mat-label>
+              <input matInput 
+                     [(ngModel)]="paymentInfo.expiryDate" 
+                     name="expiryDate" 
+                     placeholder="MM/YY"
+                     maxlength="5"
+                     (input)="formatExpiryDate($event)"
+                     required>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'checkout.cvv' | translate }}</mat-label>
+              <input matInput 
+                     [(ngModel)]="paymentInfo.cvv" 
+                     name="cvv" 
+                     type="password"
+                     maxlength="4"
+                     required>
+              <mat-icon matSuffix>security</mat-icon>
+            </mat-form-field>
+          </div>
+        </form>
+
+        <div class="step-actions">
+          <button mat-button (click)="previousStep()">
+            <mat-icon>arrow_back</mat-icon>
+            {{ 'checkout.back' | translate }}
+          </button>
+          <button mat-raised-button color="primary" 
+                  [disabled]="!isPaymentInfoValid()" 
+                  (click)="nextStep()">
+            {{ 'checkout.continue' | translate }}
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Review Order -->
+      <div *ngIf="currentStep === 3" class="checkout-step">
+        <h2>{{ 'checkout.reviewOrder' | translate }}</h2>
+        
+        <div class="order-review">
+          <div class="review-section">
+            <h3>{{ 'checkout.shippingAddress' | translate }}</h3>
+            <div class="address-display">
+              <p>{{ customerInfo.firstName }} {{ customerInfo.lastName }}</p>
+              <p>{{ customerInfo.address }}</p>
+              <p>{{ customerInfo.city }}, {{ customerInfo.state }} {{ customerInfo.zipCode }}</p>
+              <p>{{ customerInfo.phone }}</p>
+              <p>{{ customerInfo.email }}</p>
+            </div>
+            <button mat-button color="primary" (click)="currentStep = 1">
+              {{ 'checkout.edit' | translate }}
+            </button>
+          </div>
+
+          <div class="review-section">
+            <h3>{{ 'checkout.paymentMethod' | translate }}</h3>
+            <div class="payment-display">
+              <mat-icon>credit_card</mat-icon>
+              <span>**** **** **** {{ paymentInfo.cardNumber.slice(-4) }}</span>
+              <span>{{ paymentInfo.cardHolderName }}</span>
+            </div>
+            <button mat-button color="primary" (click)="currentStep = 2">
+              {{ 'checkout.edit' | translate }}
+            </button>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button mat-button (click)="previousStep()">
+            <mat-icon>arrow_back</mat-icon>
+            {{ 'checkout.back' | translate }}
+          </button>
+          <button mat-raised-button 
+                  color="accent" 
+                  class="place-order-btn"
+                  [disabled]="isProcessing" 
+                  (click)="placeOrder()">
+            <mat-spinner *ngIf="isProcessing" diameter="20"></mat-spinner>
+            <mat-icon *ngIf="!isProcessing">shopping_bag</mat-icon>
+            {{ isProcessing ? ('checkout.processing' | translate) : ('checkout.placeOrder' | translate) }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

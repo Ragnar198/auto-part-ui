@@ -1,0 +1,132 @@
+<div class="product-list-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    <h1>{{ 'nav.products' | translate }}</h1>
+    <p class="subtitle">Discover the latest laptops and computers</p>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <div class="search-container">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>{{ 'common.search' | translate }}</mat-label>
+        <input matInput 
+               [(ngModel)]="searchQuery" 
+               (keyup.enter)="onSearch()"
+               placeholder="Search laptops, brands, specs...">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="onSearch()">Search</button>
+    </div>
+
+    <div class="filter-chips">
+      <mat-form-field appearance="outline" class="filter-select">
+        <mat-label>{{ 'product.category' | translate }}</mat-label>
+        <mat-select [(value)]="selectedCategory" (selectionChange)="onCategoryChange($event.value)">
+          <mat-option value="">All Categories</mat-option>
+          <mat-option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-select">
+        <mat-label>{{ 'product.brand' | translate }}</mat-label>
+        <mat-select [(value)]="selectedBrand" (selectionChange)="onBrandChange($event.value)">
+          <mat-option value="">All Brands</mat-option>
+          <mat-option *ngFor="let brand of brands" [value]="brand">
+            {{ brand }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-stroked-button (click)="clearFilters()" class="clear-filters">
+        Clear Filters
+      </button>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-grid" *ngIf="products$ | async as products">
+    <div class="product-card" *ngFor="let product of products" [class.out-of-stock]="!product.inStock">
+      <!-- Product Image -->
+      <div class="product-image-container">
+        <img [src]="product.image" [alt]="product.name" class="product-image">
+        <div class="discount-badge" *ngIf="product.discount > 0">
+          -{{ product.discount }}%
+        </div>
+        <div class="out-of-stock-overlay" *ngIf="!product.inStock">
+          <span>Out of Stock</span>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        <div class="product-brand">{{ product.brand }}</div>
+        <h3 class="product-name">{{ product.name }}</h3>
+        
+        <!-- Key Specs -->
+        <div class="key-specs">
+          <div class="spec-item">
+            <mat-icon>memory</mat-icon>
+            <span>{{ product.processor }}</span>
+          </div>
+          <div class="spec-item">
+            <mat-icon>storage</mat-icon>
+            <span>{{ product.memory }} | {{ product.storage }}</span>
+          </div>
+          <div class="spec-item">
+            <mat-icon>monitor</mat-icon>
+            <span>{{ product.display }}</span>
+          </div>
+        </div>
+
+        <!-- Rating -->
+        <div class="rating-section">
+          <div class="stars">
+            <mat-icon *ngFor="let star of [1,2,3,4,5]" 
+                     [class.filled]="star <= product.rating">
+              star
+            </mat-icon>
+          </div>
+          <span class="rating-text">{{ product.rating }} ({{ product.reviews }} reviews)</span>
+        </div>
+
+        <!-- Price -->
+        <div class="price-section">
+          <div class="current-price">{{ formatPrice(product.price) }}</div>
+          <div class="original-price" *ngIf="product.originalPrice > product.price">
+            {{ formatPrice(product.originalPrice) }}
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="product-actions">
+          <button mat-stroked-button 
+                  class="view-details-btn"
+                  [routerLink]="['/product', product.id]">
+            {{ 'product.viewDetails' | translate }}
+          </button>
+          <button mat-raised-button 
+                  color="primary"
+                  class="add-to-cart-btn"
+                  [disabled]="!product.inStock"
+                  (click)="addToCart(product)">
+            <mat-icon>shopping_cart</mat-icon>
+            {{ 'product.addToCart' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="(products$ | async)?.length === 0">
+    <mat-icon class="empty-icon">laptop</mat-icon>
+    <h2>No products found</h2>
+    <p>Try adjusting your search criteria or filters</p>
+    <button mat-raised-button color="primary" (click)="clearFilters()">
+      Clear All Filters
+    </button>
+  </div>
+</div>
